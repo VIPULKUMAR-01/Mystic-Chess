@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ Mystic Chess</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>⚔️ MYSTIC CHESS ⚔️</h1>
+        <p>A magical chess variant with custom pieces and powers!</p>
+    </div>
+
+    <div class="game-container">
+        <div class="board-container">
+            <div class="coordinates coord-ranks">
+                <div>8</div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+            </div>
+            <div id="chessboard"></div>
+            <div class="coordinates coord-files">
+                <div>a</div><div>b</div><div>c</div><div>d</div><div>e</div><div>f</div><div>g</div><div>h</div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="turn-indicator" id="turnIndicator">White's Turn</div>
+            
+            <div class="buttons">
+                <button onclick="resetGame()">🔄 New Game</button>
+                <button onclick="undoMove()" id="undoBtn">↩️ Undo Move</button>
+                <button onclick="activatePowerSurge()" id="powerSurgeBtn">⚡ Power Surge</button>
+                <button onclick="toggleInstructions()">📖 How to Play</button>
+            </div>
+
+            <div id="gameStatus" class="game-status" style="display: none;"></div>
+
+            <div class="legend">
+                <h3>🎭 Custom Pieces</h3>
+                <div class="legend-item"><span class="icon">🧙</span> Wizard - Bishop + Knight Leap (1x)</div>
+                <div class="legend-item"><span class="icon">🗡️</span> Assassin - Knight + Disable Castling</div>
+                <div class="legend-item"><span class="icon">🛡️</span> Guardian - Rook + Pawn Protection</div>
+                <div class="legend-item"><span class="icon">🐉</span> Dragon - Queen (3 sq) + Fly Over</div>
+                <div class="legend-item"><span class="icon">♟/♙</span> Elemental - Pawn (special promotion)</div>
+            </div>
+
+            <div class="instructions" id="instructions" style="display: none;">
+                <h3>📖 Quick Guide</h3>
+                <p><strong>Setup:</strong> Special pieces replace traditional ones on back rank.</p>
+                <p><strong>Goal:</strong> Checkmate the enemy King!</p>
+                <p><strong>Power Surge:</strong> Once per game, move any piece like a Queen!</p>
+                <p><strong>Tips:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li>Guardians protect pawns from diagonal captures</li>
+                    <li>Assassins next to King = no castling</li>
+                    <li>Wizards can jump once per game</li>
+                    <li>Dragons fly over one piece</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="promotionModal">
+        <div class="modal-content">
+            <h2>Promote Your Elemental Pawn!</h2>
+            <p>Choose transformation:</p>
+            <div class="promotion-options">
+                <div class="promotion-btn" onclick="promotePawn('wizard')">🧙<br>Wizard</div>
+                <div class="promotion-btn" onclick="promotePawn('assassin')">🗡️<br>Assassin</div>
+                <div class="promotion-btn" onclick="promotePawn('dragon')">🐉<br>Dragon</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

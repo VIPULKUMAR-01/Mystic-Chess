@@ -1,0 +1,350 @@
+/* ========================================
+   MYSTIC CHESS - STYLESHEET
+   ======================================== */
+
+/* === RESET & BASE STYLES === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* === HEADER === */
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    text-shadow: 0 0 20px #00d4ff;
+    margin-bottom: 10px;
+}
+
+/* === GAME CONTAINER === */
+.game-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1400px;
+}
+
+/* === BOARD CONTAINER === */
+.board-container {
+    position: relative;
+}
+
+.coordinates {
+    position: absolute;
+    font-size: 12px;
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+.coord-files {
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px;
+}
+
+.coord-ranks {
+    top: 0;
+    left: -20px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-around;
+    height: 480px;
+    padding: 10px 0;
+}
+
+/* === CHESSBOARD === */
+#chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 60px);
+    grid-template-rows: repeat(8, 60px);
+    border: 4px solid #00d4ff;
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+    background: #0f3460;
+}
+
+/* === SQUARES === */
+.square {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.square.light {
+    background: #e8e8e8;
+}
+
+.square.dark {
+    background: #16213e;
+    box-shadow: inset 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.square.selected {
+    background: #ffd700 !important;
+    box-shadow: 0 0 20px #ffd700;
+}
+
+.square.valid-move {
+    background: rgba(50, 255, 50, 0.4) !important;
+}
+
+.square.valid-move::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: #32ff32;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.square.capture-move {
+    background: rgba(255, 50, 50, 0.4) !important;
+}
+
+.square.capture-move::after {
+    content: '⚔️';
+    font-size: 24px;
+}
+
+.square:hover {
+    filter: brightness(1.2);
+}
+
+/* === PIECES === */
+.piece {
+    user-select: none;
+    cursor: grab;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.piece.white {
+    color: #ffffff;
+    filter: drop-shadow(0 0 3px #fff);
+}
+
+.piece.black {
+    color: #000000;
+    filter: drop-shadow(0 0 3px #00d4ff);
+}
+
+/* === INFO PANEL === */
+.info-panel {
+    background: rgba(22, 33, 62, 0.8);
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    min-width: 300px;
+    max-width: 400px;
+}
+
+/* === TURN INDICATOR === */
+.turn-indicator {
+    text-align: center;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(0, 212, 255, 0.2);
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.turn-indicator.white-turn {
+    color: #ffffff;
+    text-shadow: 0 0 10px #fff;
+}
+
+.turn-indicator.black-turn {
+    color: #00d4ff;
+    text-shadow: 0 0 10px #00d4ff;
+}
+
+/* === BUTTONS === */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #00d4ff, #0077ff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.5);
+}
+
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.power-surge-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ff0000) !important;
+}
+
+.power-surge-btn:disabled {
+    background: #555 !important;
+}
+
+/* === LEGEND === */
+.legend {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.legend h3 {
+    color: #00d4ff;
+    margin-bottom: 10px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 5px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 5px;
+}
+
+.legend-item .icon {
+    font-size: 24px;
+    width: 30px;
+    text-align: center;
+}
+
+/* === GAME STATUS === */
+.game-status {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.2);
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* === INSTRUCTIONS === */
+.instructions {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.instructions h3 {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+/* === MODAL === */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #16213e;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #00d4ff;
+    text-align: center;
+    max-width: 400px;
+}
+
+.modal-content h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+}
+
+.promotion-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.promotion-btn {
+    font-size: 40px;
+    padding: 20px;
+    background: rgba(0, 212, 255, 0.2);
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.promotion-btn:hover {
+    transform: scale(1.1);
+    background: rgba(0, 212, 255, 0.4);
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 768px) {
+    .game-container {
+        flex-direction: column;
+    }
+    
+    #chessboard {
+        grid-template-columns: repeat(8, 45px);
+        grid-template-rows: repeat(8, 45px);
+    }
+    
+    .square {
+        width: 45px;
+        height: 45px;
+        font-size: 28px;
+    }
+    
+    .coord-ranks {
+        height: 360px;
+    }
+}
